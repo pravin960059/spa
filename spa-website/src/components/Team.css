@@ -1,0 +1,98 @@
+.team {
+  background: linear-gradient(180deg, var(--color-bg-tertiary) 0%, var(--color-bg-primary) 100%);
+  position: relative;
+}
+.team::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45,90,74,0.06), transparent 70%);
+  pointer-events: none;
+}
+.team__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-8);
+}
+.team-card {
+  text-align: center;
+  padding: var(--space-10) var(--space-6) var(--space-8);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--duration-normal) var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-saffron), var(--color-emerald));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-normal) var(--ease-out-expo);
+}
+.team-card:hover::before {
+  transform: scaleX(1);
+}
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+.team-card__avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 0 auto var(--space-5);
+  background: linear-gradient(135deg, var(--color-sand-light) 0%, var(--color-sand) 100%);
+  position: relative;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  box-shadow: 0 8px 24px rgba(212,165,116,0.2);
+}
+.team-card__avatar::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--color-saffron);
+  opacity: 0;
+  transition: all var(--duration-normal) var(--ease-out-expo);
+}
+.team-card:hover .team-card__avatar::after {
+  opacity: 1;
+  inset: -6px;
+}
+.team-card__emoji {
+  position: relative;
+  z-index: 2;
+  line-height: 1;
+}
+.team-card__name {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-2);
+  color: var(--color-text-primary);
+}
+.team-card__role {
+  font-size: var(--fs-sm);
+  color: var(--color-emerald);
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+}
+.team-card__bio {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}

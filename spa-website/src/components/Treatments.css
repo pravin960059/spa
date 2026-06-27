@@ -1,0 +1,105 @@
+.treatments {
+  background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+}
+.treatments__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-8);
+}
+.treatment-card {
+  perspective: 1000px;
+  height: 460px;
+}
+.treatment-card__body {
+  height: 100%;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(145deg, rgba(255,255,255,0.8) 0%, rgba(255,248,240,0.4) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+              box-shadow 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  position: relative;
+}
+.treatment-card:hover .treatment-card__body {
+  box-shadow: var(--shadow-glossy);
+}
+.treatment-card__shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: inherit;
+}
+.treatment-card__reflection {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to top, rgba(255,255,255,0.3), transparent);
+  pointer-events: none;
+  z-index: 3;
+  border-radius: inherit;
+}
+.treatment-card__content {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8);
+}
+.treatment-card__image {
+  width: 100%;
+  height: 200px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-5);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.treatment-card__tag {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-emerald);
+  background: rgba(45, 90, 74, 0.08);
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-3);
+  align-self: flex-start;
+}
+.treatment-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-3);
+}
+.treatment-card__desc {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  flex: 1;
+}
+.treatment-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(62,39,35,0.08);
+}
+.treatment-card__price {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  color: var(--color-cinnamon);
+  font-weight: 600;
+}
+.treatment-card__duration {
+  font-size: var(--fs-xs);
+  color: var(--color-text-tertiary);
+}
